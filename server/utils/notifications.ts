@@ -4,8 +4,8 @@ import { User, type UserRole } from "../models/User.js";
 type NotificationDetails = {
   title: string;
   body?: string;
-  type?: "Info" | "Request" | "Message" | "Alert";
-  category?: "messages" | "requests" | "operations" | "security";
+  type?: "Info" | "Request" | "Alert";
+  category?: "requests" | "operations" | "security";
   store?: string | null | { toString(): string };
   link?: string;
 };
@@ -15,7 +15,7 @@ export async function notifyUsers(recipients: Array<{ toString(): string } | str
   if (!ids.length) return;
 
   try {
-    const category = details.category ?? categoryFromType(details.type);
+    const category = details.category ?? (details.type === "Request" ? "requests" : "operations");
     const users = await User.find({ _id: { $in: ids }, status: { $ne: "Inactive" } }).select("store notificationPreferences");
     const enabledUsers = users.filter((user: any) => {
       const preferences = user.notificationPreferences ?? {};
@@ -36,11 +36,4 @@ export async function notifyRoles(roles: UserRole[], details: NotificationDetail
     ...(exclude ? { _id: { $ne: exclude } } : {})
   }).select("_id store notificationPreferences");
   await notifyUsers(users.map((user) => user._id), details);
-}
-
-function categoryFromType(type: NotificationDetails["type"]) {
-  if (type === "Message") return "messages";
-  if (type === "Request") return "requests";
-  if (type === "Alert") return "operations";
-  return "operations";
 }

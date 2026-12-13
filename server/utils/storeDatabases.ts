@@ -99,8 +99,6 @@ export async function bootstrapStoreDatabase(store: StoreLike, staff: StaffLike[
   }
 
   await Promise.all([
-    ensureCollection(db, "conversations"),
-    ensureCollection(db, "messages"),
     ensureCollection(db, "notifications"),
     ensureCollection(db, "auditlogs"),
     ensureCollection(db, "employees"),

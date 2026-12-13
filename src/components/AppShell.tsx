@@ -9,7 +9,6 @@ import {
   Clock3,
   FileText,
   LayoutDashboard,
-  Mail,
   Moon,
   PackageCheck,
   Search,
@@ -18,8 +17,7 @@ import {
   Sun
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import type { Role } from "../data/operations";
-import { apiFetch, clearSession, getSession } from "../lib/api";
+import { apiFetch, clearSession, getSession, type Role } from "../lib/api";
 import { cn } from "../lib/utils";
 
 const navItems = [
@@ -28,7 +26,6 @@ const navItems = [
   { to: "/calendar", label: "Calendar", icon: CalendarDays, minRole: "Employee" as Role },
   { to: "/problem-log", label: "Problem Log", icon: ClipboardList, minRole: "Employee" as Role },
   { to: "/print-jobs", label: "Print Jobs", icon: PackageCheck, minRole: "Employee" as Role },
-  { to: "/messages", label: "Messages", icon: Mail, minRole: "Employee" as Role },
   { to: "/requests-off", label: "Requests Off", icon: FileText, minRole: "Employee" as Role },
   { to: "/inventory", label: "Inventory", icon: Boxes, minRole: "Employee" as Role },
   { to: "/management", label: "Management", icon: BarChart3, minRole: "Manager" as Role },
@@ -37,7 +34,6 @@ const navItems = [
 
 const ownerNavItems = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard, minRole: "Owner" as Role },
-  { to: "/messages", label: "Messages", icon: Mail, minRole: "Owner" as Role },
   { to: "/management", label: "Management", icon: BarChart3, minRole: "Owner" as Role },
   { to: "/settings", label: "Settings", icon: Settings, minRole: "Owner" as Role }
 ];
@@ -56,7 +52,6 @@ const pageTitles: Record<string, string> = {
   "/problem-log": "Problem Log",
   "/inventory": "Inventory",
   "/print-jobs": "Print Jobs",
-  "/messages": "Messages",
   "/requests-off": "Requests Off",
   "/management": "Management",
   "/management/problem-log": "Management · Problem Log",
@@ -77,7 +72,6 @@ type PortalNotification = {
   _id: string;
   title: string;
   body: string;
-  type: "Info" | "Request" | "Message" | "Alert";
   link: string;
   read: boolean;
   createdAt: string;
@@ -119,7 +113,7 @@ export function AppShell() {
 
   useEffect(() => {
     if (role !== "Owner") return;
-    const allowed = location.pathname === "/" || location.pathname.startsWith("/messages") || location.pathname.startsWith("/management") || location.pathname.startsWith("/settings");
+    const allowed = location.pathname === "/" || location.pathname.startsWith("/management") || location.pathname.startsWith("/settings");
     if (!allowed) {
       navigate("/", { replace: true });
     }
@@ -292,7 +286,7 @@ export function AppShell() {
                           <span className={cn("mt-1.5 h-2 w-2 shrink-0 rounded-full", notification.read ? "bg-muted" : "bg-foreground")} />
                           <span className="min-w-0">
                             <span className="block text-sm font-medium">{notification.title}</span>
-                            <span className="mt-0.5 block text-xs text-mutedForeground">{notification.body}</span>
+                            <span className="mt-0.5 block whitespace-pre-wrap break-words text-xs text-mutedForeground">{notification.body}</span>
                             <span className="mt-1 block text-[11px] text-mutedForeground">{relativeTime(notification.createdAt)}</span>
                           </span>
                         </button>

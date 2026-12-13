@@ -2,7 +2,7 @@
 
 This app now separates the platform Owner experience from individual UPS Store operations.
 
-- **Owner**: portfolio dashboard, messages, Admin/Manager management by UPS Store, account/security settings.
+- **Owner** can view the portfolio dashboard, manage administrators and managers by store, and update account and security settings.
 - **Administrator**: scoped to one UPS Store; manages store staff and operations.
 - **Manager**: scoped to one UPS Store; manages approved store workflows.
 - **Employee**: scoped to one UPS Store; uses only employee-level workflows.
@@ -52,6 +52,8 @@ Frontend: `http://localhost:5173`
 Backend: `http://localhost:4000/api/health`
 
 The API starts independently from MongoDB and retries the database connection automatically. If Atlas is temporarily unavailable, `/api/health` remains available and reports the database state while database-backed routes return a clear `503` response.
+
+Run `npm test` to check portal behavior locally. The tests use the Node.js test runner and run without a MongoDB instance.
 
 ## Environment Options
 
@@ -203,6 +205,5 @@ Demo logins are only created when `SEED_DEMO_DATA=true` is set:
 - Auth: login, logout, profile, sessions, password change, forgot-password reset tokens
 - Owner portfolio: UPS Stores, website status, payment/subscription fields, assigned Admins/Managers
 - Users and permissions: Owner manages Admins/Managers; Admins manage their store users
-- Messages: Owner/Admin/Manager communication, with Owner chat limited to Admins/Managers
 - Audit logs and notifications
 - Store operations remain available to non-Owner store roles where enabled

@@ -2,14 +2,22 @@ import { Router, type NextFunction, type Response } from "express";
 import { z } from "zod";
 import { requireAuth, requireRole, type AuthRequest } from "../middleware/auth.js";
 import { Timesheet } from "../models/Timesheet.js";
-import { Message } from "../models/Message.js";
-import { Conversation } from "../models/Conversation.js";
 import { User } from "../models/User.js";
 import { audit } from "../utils/audit.js";
 import { notifyRoles } from "../utils/notifications.js";
 import { storeFilter, storeValue } from "../utils/tenancy.js";
 
 const router = Router();
+
+// Older adjustment requests could change the status while a shift was still open.
+function openShiftForEmployee(req: AuthRequest) {
+  return {
+    employee: req.user!.id,
+    ...storeFilter(req),
+    clockOut: null,
+    status: { $in: ["Active", "Adjustment Requested"] }
+  };
+}
 
 const manualSchema = z.object({
   employee: z.string().optional(),
@@ -74,7 +82,7 @@ router.get("/", requireAuth, async (req: AuthRequest, res) => {
 });
 
 router.post("/clock-in", requireAuth, requireEmployee, async (req: AuthRequest, res) => {
-  const existing = await Timesheet.findOne({ employee: req.user!.id, status: "Active" });
+  const existing = await Timesheet.findOne(openShiftForEmployee(req));
   if (existing) {
     return res.status(409).json({ message: "You are already clocked in", timesheet: existing });
   }
@@ -95,7 +103,7 @@ router.post("/clock-in", requireAuth, requireEmployee, async (req: AuthRequest, 
 });
 
 router.post("/clock-out", requireAuth, requireEmployee, async (req: AuthRequest, res) => {
-  const row = await Timesheet.findOne({ employee: req.user!.id, status: "Active" }).sort({ createdAt: -1 });
+  const row = await Timesheet.findOne(openShiftForEmployee(req)).sort({ createdAt: -1 });
   if (!row) {
     return res.status(404).json({ message: "No active clock-in found" });
   }
@@ -109,7 +117,7 @@ router.post("/clock-out", requireAuth, requireEmployee, async (req: AuthRequest,
   }
   row.breakTime = `${breakMinutes}m`;
   row.totalHours = calculateTotalHours(row.clockIn, row.clockOut, row.breakIn, row.breakOut, breakMinutes);
-  row.status = "Completed";
+  row.status = row.adjustmentReason || row.status === "Adjustment Requested" ? "Adjustment Requested" : "Completed";
   await row.save();
 
   await audit("Clocked out", { user: { id: req.user!.id, name: req.user!.name }, entity: "Timesheet", entityId: row.id, store: row.store?.toString() });
@@ -117,7 +125,7 @@ router.post("/clock-out", requireAuth, requireEmployee, async (req: AuthRequest,
 });
 
 router.post("/break-in", requireAuth, requireEmployee, async (req: AuthRequest, res) => {
-  const row = await Timesheet.findOne({ employee: req.user!.id, status: "Active" }).sort({ createdAt: -1 });
+  const row = await Timesheet.findOne(openShiftForEmployee(req)).sort({ createdAt: -1 });
   if (!row) {
     return res.status(404).json({ message: "No active timesheet found" });
   }
@@ -134,7 +142,7 @@ router.post("/break-in", requireAuth, requireEmployee, async (req: AuthRequest, 
 });
 
 router.post("/break-out", requireAuth, requireEmployee, async (req: AuthRequest, res) => {
-  const row = await Timesheet.findOne({ employee: req.user!.id, status: "Active" }).sort({ createdAt: -1 });
+  const row = await Timesheet.findOne(openShiftForEmployee(req)).sort({ createdAt: -1 });
   if (!row) {
     return res.status(404).json({ message: "No active timesheet found" });
   }
@@ -152,49 +160,43 @@ router.post("/break-out", requireAuth, requireEmployee, async (req: AuthRequest,
 
 router.post("/adjustment-request", requireAuth, requireEmployee, async (req: AuthRequest, res) => {
   const parsed = z.object({
-    timesheetId: z.string().optional(),
-    message: z.string().min(3)
+    timesheetId: z.string().regex(/^[a-f\d]{24}$/i).optional(),
+    message: z.string().trim().min(3)
   }).safeParse(req.body);
 
   if (!parsed.success) {
     return res.status(400).json({ message: "Tell your manager what needs to be adjusted." });
   }
 
+  const { timesheetId, message: reason } = parsed.data;
+  const user = req.user!;
+  const store = storeValue(req);
   let row = null;
-  if (parsed.data.timesheetId) {
-    row = await Timesheet.findOne({ _id: parsed.data.timesheetId, employee: req.user!.id });
-    if (row) {
-      row.status = "Adjustment Requested";
-      await row.save();
+  if (timesheetId) {
+    row = await Timesheet.findOne({ _id: timesheetId, employee: user.id, store });
+    if (!row) {
+      return res.status(404).json({ message: "Timesheet not found" });
     }
+    row.adjustmentReason = reason;
+    row.status = row.clockOut ? "Adjustment Requested" : "Active";
+    await row.save();
   }
 
-  const recipients = await User.find({ role: { $in: ["Manager", "Administrator"] }, ...storeFilter(req) }).select("_id");
-  const conversation = await Conversation.create({
-    name: `Timesheet adjustment · ${req.user!.name}`,
-    store: storeValue(req),
-    members: [req.user!.id, ...recipients.map((user) => user._id)],
-    createdBy: req.user!.id
+  await audit("Timesheet adjustment requested", {
+    user,
+    entity: "Timesheet",
+    entityId: row?.id,
+    store,
+    metadata: { reason }
   });
-  const created = await Message.create({
-    conversation: conversation.id,
-    store: storeValue(req),
-    from: req.user!.id,
-    fromName: req.user!.name,
-    recipients: recipients.map((user) => user._id),
-    subject: `Timesheet adjustment request from ${req.user!.name}`,
-    body: `${parsed.data.message}${row ? `\n\nTimesheet: ${row.date} ${row.clockIn}-${row.clockOut ?? "Active"}` : ""}`
-  });
-
-  await audit("Timesheet adjustment requested", { user: { id: req.user!.id, name: req.user!.name }, entity: "Message", entityId: created.id, store: storeValue(req) });
   await notifyRoles(["Manager", "Administrator"], {
-    title: "Timesheet adjustment requested",
-    body: `${req.user!.name} sent a timesheet correction request.`,
+    title: `${user.name} requested a timesheet adjustment`,
+    body: row ? `${row.date} (${row.clockIn}–${row.clockOut ?? "active"}): ${reason}` : reason,
     type: "Request",
-    store: storeValue(req),
-    link: "/messages"
-  }, req.user!.id);
-  return res.status(201).json({ message: "Adjustment request sent to managers and administrators", timesheet: row, notification: created });
+    store,
+    link: "/timesheets"
+  }, user.id);
+  return res.status(201).json({ message: "Timesheet correction requested.", timesheet: row });
 });
 
 router.post("/", requireAuth, requireRole("Manager"), async (req: AuthRequest, res) => {
@@ -252,6 +254,7 @@ router.patch("/:id", requireAuth, requireRole("Manager"), async (req: AuthReques
   row.breakTime = `${minutesBetween(row.breakIn, row.breakOut)}m`;
   row.totalHours = calculateTotalHours(row.clockIn, row.clockOut, row.breakIn, row.breakOut);
   row.status = row.clockOut ? "Completed" : "Active";
+  row.adjustmentReason = "";
   await row.save();
 
   await audit("Timesheet adjusted", { user: { id: req.user!.id, name: req.user!.name }, entity: "Timesheet", entityId: row.id, store: row.store?.toString(), metadata: { before, after: parsed.data } });

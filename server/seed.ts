@@ -7,9 +7,7 @@ import { InventoryItem } from "./models/InventoryItem.js";
 import { InventoryCategory } from "./models/InventoryCategory.js";
 import { ProblemLog } from "./models/ProblemLog.js";
 import { PrintJob } from "./models/PrintJob.js";
-import { Message } from "./models/Message.js";
 import { CalendarEvent } from "./models/CalendarEvent.js";
-import { Conversation } from "./models/Conversation.js";
 import { AuditLog } from "./models/AuditLog.js";
 import { Notification } from "./models/Notification.js";
 import { syncRoleProfile } from "./models/RoleProfiles.js";
@@ -39,7 +37,7 @@ export async function seedDemoData() {
     { name: "Taylor Brooks", username: "taylor", email: "taylor@storeops.com", passwordHash, role: "Employee", store: store.id, storeName: store.name, department: "Retail", status: "Scheduled" }
   ]);
 
-  const [jordan, maya, sam, avery, taylor] = users;
+  const [jordan, maya, , avery] = users;
 
   await Timesheet.create([
     { employee: maya.id, employeeName: maya.name, store: store.id, department: "Operations", date: "2026-05-20", clockIn: "08:02", clockOut: "16:35", breakTime: "30m", totalHours: 8.05, status: "Completed" },
@@ -69,11 +67,6 @@ export async function seedDemoData() {
     { customer: "Civic Theater", store: store.id, type: "Program booklets", description: "100 saddle-stitched program booklets, black and white interior.", pricingInfo: "$240 invoice, net 7.", status: "Ready", due: "2026-05-26", createdBy: maya.id, createdByName: maya.name }
   ]);
 
-  await Message.create([
-    { from: maya.id, store: store.id, fromName: maya.name, recipients: [jordan.id, taylor.id], subject: "Coverage for Friday close", body: "Please confirm who can stay through the final pickup window." },
-    { from: sam.id, store: store.id, fromName: sam.name, recipients: [maya.id], subject: "Payroll export reviewed", body: "The bi-weekly hours file is ready for final approval." }
-  ]);
-
   await CalendarEvent.create([
     { title: "Maya 8-4, Jordan 9-5", store: store.id, type: "Shift", date: "2026-05-27", start: "08:00", end: "17:00" },
     { title: "Avery approved time off", store: store.id, type: "Time Off", employee: avery.id, employeeName: avery.name, date: "2026-06-08", start: "10:00", end: "18:00" }
@@ -92,8 +85,6 @@ async function assignLegacyDataToDefaultStore() {
     InventoryCategory.countDocuments({ $or: [{ store: null }, { store: { $exists: false } }] }),
     ProblemLog.countDocuments({ $or: [{ store: null }, { store: { $exists: false } }] }),
     PrintJob.countDocuments({ $or: [{ store: null }, { store: { $exists: false } }] }),
-    Message.countDocuments({ $or: [{ store: null }, { store: { $exists: false } }] }),
-    Conversation.countDocuments({ $or: [{ store: null }, { store: { $exists: false } }] }),
     CalendarEvent.countDocuments({ $or: [{ store: null }, { store: { $exists: false } }] }),
     AuditLog.countDocuments({ $or: [{ store: null }, { store: { $exists: false } }] }),
     Notification.countDocuments({ $or: [{ store: null }, { store: { $exists: false } }] })
@@ -114,8 +105,6 @@ async function assignLegacyDataToDefaultStore() {
     InventoryCategory.updateMany(missingStore, { store: store._id }),
     ProblemLog.updateMany(missingStore, { store: store._id }),
     PrintJob.updateMany(missingStore, { store: store._id }),
-    Message.updateMany(missingStore, { store: store._id }),
-    Conversation.updateMany(missingStore, { store: store._id }),
     CalendarEvent.updateMany(missingStore, { store: store._id }),
     AuditLog.updateMany(missingStore, { store: store._id }),
     Notification.updateMany(missingStore, { store: store._id })

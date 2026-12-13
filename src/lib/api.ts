@@ -1,4 +1,4 @@
-import type { Role } from "../data/operations";
+export type Role = "Employee" | "Manager" | "Administrator" | "Owner";
 
 export type SessionUser = {
   id: string;
@@ -13,7 +13,6 @@ export type SessionUser = {
   profilePicture?: string;
   notificationPreferences?: {
     inApp: boolean;
-    messages: boolean;
     requests: boolean;
     operations: boolean;
     security: boolean;
@@ -26,7 +25,7 @@ export type Session = {
 };
 
 const SESSION_KEY = "storeops_session";
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
+const API_BASE_URL = (import.meta.env?.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
 
 export function getSession(): Session | null {
   try {

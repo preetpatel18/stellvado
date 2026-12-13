@@ -14,7 +14,6 @@ import {
   LockKeyhole,
   Mail,
   Menu,
-  MessageSquare,
   Package,
   Printer,
   Search,
@@ -28,13 +27,6 @@ import { apiFetch, saveSession, type Session } from "../lib/api";
 
 type AuthMode = "signin" | "forgot" | "reset";
 type Icon = typeof Store;
-
-const stats = [
-  { value: "3", label: "Store Roles" },
-  { value: "12+", label: "Core Modules" },
-  { value: "100%", label: "Secure Access" },
-  { value: "24/7", label: "Web Access" }
-];
 
 const platformCards: Array<{ icon: Icon; role: string; title: string; description: string; tags: string[] }> = [
   {
@@ -55,8 +47,8 @@ const platformCards: Array<{ icon: Icon; role: string; title: string; descriptio
     icon: UserCircle,
     role: "EMPLOYEE",
     title: "Team Member",
-    description: "Work from a focused employee view with clock activity, calendar, availability, messaging, print jobs, and inventory updates.",
-    tags: ["Clock", "Calendar", "Messages", "Jobs"]
+    description: "Work from a focused employee view with clock activity, calendar, availability, print jobs, and inventory updates.",
+    tags: ["Clock", "Calendar", "Jobs"]
   }
 ];
 
@@ -64,7 +56,6 @@ const modules: Array<{ icon: Icon; title: string }> = [
   { icon: Clock3, title: "Timesheets & Clock Tracking" },
   { icon: FileDown, title: "Payroll Export" },
   { icon: CalendarDays, title: "Schedule Calendar" },
-  { icon: MessageSquare, title: "Internal Messaging" },
   { icon: Users, title: "Staff Management" },
   { icon: AlertTriangle, title: "Problem Log" },
   { icon: Printer, title: "Print Jobs" },
@@ -73,6 +64,13 @@ const modules: Array<{ icon: Icon; title: string }> = [
   { icon: Search, title: "Global Search" },
   { icon: Settings, title: "Settings" },
   { icon: Database, title: "Store Data Separation" }
+];
+
+const stats = [
+  { value: "3", label: "Store Roles" },
+  { value: modules.length, label: "Core Modules" },
+  { value: "100%", label: "Secure Access" },
+  { value: "24/7", label: "Web Access" }
 ];
 
 const steps = [
@@ -89,7 +87,7 @@ const steps = [
   {
     number: "03",
     title: "Daily operations begin",
-    description: "Employees and managers handle time, schedules, print jobs, inventory, messages, and issue tracking."
+    description: "Employees and managers handle time, schedules, print jobs, inventory, and issue tracking."
   },
   {
     number: "04",
@@ -239,7 +237,7 @@ export function Auth() {
               Your way.
             </h1>
             <p className="mt-7 max-w-md text-sm leading-7 text-zinc-500 sm:text-base">
-              A single secure portal for UPS Store-style administrators, managers, and employees to manage timesheets, scheduling, inventory, print jobs, messaging, and daily issues.
+              A single secure portal for UPS Store-style administrators, managers, and employees to manage timesheets, scheduling, inventory, print jobs, and daily issues.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
               <button className="bg-white px-7 py-3 text-sm font-semibold text-black shadow-none hover:-translate-y-0.5 hover:bg-zinc-200" onClick={() => openAccess()}>

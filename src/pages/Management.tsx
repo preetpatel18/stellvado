@@ -188,7 +188,7 @@ function OwnerManagement() {
   }
 
   async function removeStore(store: OwnerStore) {
-    const confirmed = window.confirm(`Delete ${store.name}? This removes the UPS Store, assigned admins/managers/employees, sessions, messages, and store records. This cannot be undone.`);
+    const confirmed = window.confirm(`Delete ${store.name}? This removes the UPS Store, assigned admins/managers/employees, sessions, and store records. This cannot be undone.`);
     if (!confirmed) return;
 
     try {

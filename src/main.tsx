@@ -6,7 +6,6 @@ import { Auth } from "./pages/Auth";
 import { Calendar } from "./pages/Calendar";
 import { Dashboard } from "./pages/Dashboard";
 import { Inventory } from "./pages/Inventory";
-import { Messages } from "./pages/Messages";
 import { Management, ManagementPrintJobLog, ManagementProblemLog, ManagementStaff } from "./pages/Management";
 import { PrintJobs } from "./pages/PrintJobs";
 import { ProblemLog } from "./pages/ProblemLog";
@@ -14,8 +13,7 @@ import { RequestsOff } from "./pages/RequestsOff";
 import { Settings } from "./pages/Settings";
 import { Timesheets } from "./pages/Timesheets";
 import "./index.css";
-import type { Role } from "./data/operations";
-import { getSession } from "./lib/api";
+import { getSession, type Role } from "./lib/api";
 
 function ProtectedPortal() {
   const session = getSession();
@@ -50,7 +48,6 @@ const router = createBrowserRouter([
       { path: "problem-log", element: <StoreRoleOnly><ProblemLog /></StoreRoleOnly> },
       { path: "inventory", element: <StoreRoleOnly><Inventory /></StoreRoleOnly> },
       { path: "print-jobs", element: <StoreRoleOnly><PrintJobs /></StoreRoleOnly> },
-      { path: "messages", element: <Messages /> },
       { path: "requests-off", element: <StoreRoleOnly><RequestsOff /></StoreRoleOnly> },
       {
         path: "management",

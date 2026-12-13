@@ -2,7 +2,7 @@ import { Router } from "express";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { requireAuth, requireRole, type AuthRequest } from "../middleware/auth.js";
-import { User, type UserRole } from "../models/User.js";
+import { serializeNotificationPreferences, User, type UserRole } from "../models/User.js";
 import { Store } from "../models/Store.js";
 import { syncRoleProfile } from "../models/RoleProfiles.js";
 import { audit } from "../utils/audit.js";
@@ -61,13 +61,7 @@ function serializeUser(user: any) {
     rawStatus: user.status,
     lastLogin: user.lastLogin ?? null,
     profilePicture: user.profilePicture ?? "",
-    notificationPreferences: {
-      inApp: user.notificationPreferences?.inApp ?? true,
-      messages: user.notificationPreferences?.messages ?? true,
-      requests: user.notificationPreferences?.requests ?? true,
-      operations: user.notificationPreferences?.operations ?? true,
-      security: user.notificationPreferences?.security ?? true
-    }
+    notificationPreferences: serializeNotificationPreferences(user.notificationPreferences)
   };
 }
 
@@ -88,12 +82,6 @@ function canManageUser(actorRole: UserRole, targetRole: UserRole, requestedRole?
   }
   return targetRole === "Employee" && (!requestedRole || requestedRole === "Employee");
 }
-
-router.get("/directory", requireAuth, async (req: AuthRequest, res) => {
-  const roleFilter = req.user?.role === "Owner" ? { role: { $in: ["Administrator", "Manager"] } } : {};
-  const users = await User.find({ status: { $nin: ["Inactive", "Disabled"] }, ...roleFilter, ...storeFilter(req) }).select("-passwordHash").sort({ storeName: 1, name: 1 });
-  return res.json(users.map(serializeUser));
-});
 
 router.get("/", requireAuth, requireRole("Manager"), async (req: AuthRequest, res) => {
   const roleFilter = req.user?.role === "Owner" ? { role: { $in: ["Administrator", "Manager"] } } : {};

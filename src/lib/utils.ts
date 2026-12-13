@@ -5,6 +5,10 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+export function isActiveTimesheet(row: { status: string; clockOut: string | null }) {
+  return !row.clockOut && (row.status === "Active" || row.status === "Adjustment Requested");
+}
+
 export function exportCsv(filename: string, rows: Record<string, string | number>[]) {
   const headers = Object.keys(rows[0] ?? {});
   const csv = [

@@ -3,7 +3,7 @@ import bcrypt from "bcryptjs";
 import crypto from "node:crypto";
 import jwt from "jsonwebtoken";
 import { z } from "zod";
-import { User } from "../models/User.js";
+import { serializeNotificationPreferences, User } from "../models/User.js";
 import { UserSession } from "../models/UserSession.js";
 import { LoginResetToken } from "../models/LoginResetToken.js";
 import { syncRoleProfile } from "../models/RoleProfiles.js";
@@ -23,7 +23,6 @@ const loginSchema = z.object({
 
 const notificationPreferencesSchema = z.object({
   inApp: z.boolean().optional(),
-  messages: z.boolean().optional(),
   requests: z.boolean().optional(),
   operations: z.boolean().optional(),
   security: z.boolean().optional()
@@ -65,13 +64,7 @@ function serializeUser(user: any) {
     status: user.status,
     lastLogin: user.lastLogin ?? null,
     profilePicture: user.profilePicture ?? "",
-    notificationPreferences: {
-      inApp: user.notificationPreferences?.inApp ?? true,
-      messages: user.notificationPreferences?.messages ?? true,
-      requests: user.notificationPreferences?.requests ?? true,
-      operations: user.notificationPreferences?.operations ?? true,
-      security: user.notificationPreferences?.security ?? true
-    }
+    notificationPreferences: serializeNotificationPreferences(user.notificationPreferences)
   };
 }
 

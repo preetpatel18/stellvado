@@ -2,8 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useOutletContext } from "react-router-dom";
 import { LogOut, Save, ShieldCheck } from "lucide-react";
 import { Card, CardTitle } from "../components/Card";
-import type { Role } from "../data/operations";
-import { apiFetch, clearSession, getSession, saveSession, type SessionUser } from "../lib/api";
+import { apiFetch, clearSession, getSession, saveSession, type Role, type SessionUser } from "../lib/api";
 import { cn } from "../lib/utils";
 
 type UserSession = {
@@ -29,8 +28,7 @@ type MeResponse = {
 
 const preferenceLabels: Array<{ key: keyof NonNullable<SessionUser["notificationPreferences"]>; label: string; detail: string }> = [
   { key: "inApp", label: "In-app notifications", detail: "Keep alerts available on every signed-in browser." },
-  { key: "messages", label: "Messages", detail: "Direct and group chat activity." },
-  { key: "requests", label: "Credential requests", detail: "Password resets and staff account changes." },
+  { key: "requests", label: "Requests", detail: "Time-off requests and timesheet corrections." },
   { key: "operations", label: "Store portfolio", detail: "Store status, payment, and configuration changes." },
   { key: "security", label: "Security", detail: "New sign-ins and session activity." }
 ];
@@ -142,7 +140,6 @@ export function Settings() {
 
   const preferences = me?.notificationPreferences ?? {
     inApp: true,
-    messages: true,
     requests: true,
     operations: true,
     security: true

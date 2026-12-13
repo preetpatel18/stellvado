@@ -4,8 +4,7 @@ import { CalendarDays, ChevronLeft, ChevronRight, Trash2, Users } from "lucide-r
 import { useOutletContext } from "react-router-dom";
 import { Card, CardTitle } from "../components/Card";
 import { StatusBadge } from "../components/StatusBadge";
-import type { Role } from "../data/operations";
-import { apiFetch, type SessionUser } from "../lib/api";
+import { apiFetch, type Role, type SessionUser } from "../lib/api";
 import { cn } from "../lib/utils";
 
 type CalendarEvent = {

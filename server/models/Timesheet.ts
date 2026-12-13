@@ -13,6 +13,7 @@ const timesheetSchema = new Schema(
     breakOut: { type: String, default: null },
     breakTime: { type: String, default: "0m" },
     totalHours: { type: Number, default: 0 },
+    adjustmentReason: { type: String, default: "" },
     status: { type: String, enum: ["Active", "Completed", "Adjustment Requested"], default: "Active" }
   },
   { timestamps: true }

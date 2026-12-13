@@ -11,8 +11,6 @@ import { InventoryItem } from "../models/InventoryItem.js";
 import { InventoryCategory } from "../models/InventoryCategory.js";
 import { ProblemLog } from "../models/ProblemLog.js";
 import { PrintJob } from "../models/PrintJob.js";
-import { Message } from "../models/Message.js";
-import { Conversation } from "../models/Conversation.js";
 import { CalendarEvent } from "../models/CalendarEvent.js";
 import { Notification } from "../models/Notification.js";
 import { AuditLog } from "../models/AuditLog.js";
@@ -149,8 +147,9 @@ router.delete("/:id", requireAuth, requireRole("Owner"), async (req: AuthRequest
     InventoryCategory.deleteMany({ store: store._id }),
     ProblemLog.deleteMany({ store: store._id }),
     PrintJob.deleteMany({ store: store._id }),
-    Message.deleteMany({ store: store._id }),
-    Conversation.deleteMany({ store: store._id }),
+    // Older deployments also kept these tenant records in the shared database.
+    Store.db.collection("messages").deleteMany({ store: store._id }),
+    Store.db.collection("conversations").deleteMany({ store: store._id }),
     CalendarEvent.deleteMany({ store: store._id }),
     Notification.deleteMany({ store: store._id }),
     AuditLog.deleteMany({ store: store._id })

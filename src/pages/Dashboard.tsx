@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { format } from "date-fns";
-import { ArrowRight, Building2, CalendarClock, CreditCard, DollarSign, MessageSquare, RefreshCw, Settings2, Trash2, Users } from "lucide-react";
+import { ArrowRight, Building2, CalendarClock, CreditCard, DollarSign, RefreshCw, Settings2, Trash2, Users } from "lucide-react";
 import { useNavigate, useOutletContext } from "react-router-dom";
 import { Card, CardTitle } from "../components/Card";
 import { StatusBadge } from "../components/StatusBadge";
-import type { Role } from "../data/operations";
-import { apiFetch } from "../lib/api";
+import { apiFetch, type Role } from "../lib/api";
+import { isActiveTimesheet } from "../lib/utils";
 
 type PortfolioStaff = {
   id: string;
@@ -42,6 +42,7 @@ type TimesheetRow = {
   employeeName: string;
   department: string;
   clockIn: string;
+  clockOut: string | null;
   breakIn: string | null;
   breakOut: string | null;
   status: string;
@@ -91,7 +92,7 @@ function OwnerDashboard() {
   }, [loadStores]);
 
   async function removeStore(store: StorePortfolio) {
-    if (!window.confirm(`Delete ${store.name}? This removes the UPS Store, assigned staff, sessions, messages, and store records. This cannot be undone.`)) return;
+    if (!window.confirm(`Delete ${store.name}? This removes the UPS Store, assigned staff, sessions, and store records. This cannot be undone.`)) return;
     try {
       await apiFetch(`/stores/${store.id}`, { method: "DELETE" });
       setStores((current) => current.filter((item) => item.id !== store.id));
@@ -166,7 +167,6 @@ function OwnerDashboard() {
                 <OwnerAction label="View Store" icon={Building2} onClick={() => navigate("/management")} />
                 <OwnerAction label="Edit Store" icon={Settings2} onClick={() => navigate("/management")} />
                 <OwnerAction label="Manage Staff" icon={Users} onClick={() => navigate("/management")} />
-                <OwnerAction label="Message Admin" icon={MessageSquare} onClick={() => navigate("/messages")} />
                 <OwnerAction label="Delete Store" icon={Trash2} danger onClick={() => void removeStore(store)} />
               </div>
             </article>
@@ -188,7 +188,7 @@ function StoreDashboard({ role }: { role: Role }) {
 
   useEffect(() => {
     void apiFetch<TimesheetRow[]>("/timesheets")
-      .then((rows) => setWorking(rows.filter((row) => row.status === "Active")))
+      .then((rows) => setWorking(rows.filter(isActiveTimesheet)))
       .catch((error) => setNotice(error instanceof Error ? error.message : "Unable to load store dashboard."));
   }, []);
 

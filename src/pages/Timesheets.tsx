@@ -16,9 +16,8 @@ import {
 } from "date-fns";
 import { CalendarDays, ChevronLeft, ChevronRight, Coffee, Download, Pencil, Plus, Save, Send, Trash2, X } from "lucide-react";
 import { Card, CardTitle } from "../components/Card";
-import { type Role } from "../data/operations";
-import { apiFetch, type SessionUser } from "../lib/api";
-import { exportCsv } from "../lib/utils";
+import { apiFetch, type Role, type SessionUser } from "../lib/api";
+import { exportCsv, isActiveTimesheet } from "../lib/utils";
 
 type TimesheetRow = {
   _id: string;
@@ -32,6 +31,7 @@ type TimesheetRow = {
   totalHours: number;
   department: string;
   status: string;
+  adjustmentReason?: string;
 };
 
 const controlClass = "h-11 w-full rounded-2xl border bg-white/80 px-3 text-sm shadow-sm outline-none transition hover:bg-white focus:ring-2 focus:ring-ring dark:bg-zinc-900/80 dark:hover:bg-zinc-900";
@@ -69,8 +69,8 @@ export function Timesheets() {
       return matchesEmployee && matchesDepartment && matchesStart && matchesEnd;
     });
   }, [canReview, department, employee, endDate, rows, startDate]);
-  const clockedIn = rows.some((row) => row.status === "Active");
-  const activeRow = rows.find((row) => row.status === "Active");
+  const activeRow = rows.find(isActiveTimesheet);
+  const clockedIn = Boolean(activeRow);
   const breakActive = Boolean(activeRow?.breakIn && !activeRow?.breakOut);
   const totalFilteredHours = filtered.reduce((sum, row) => sum + row.totalHours, 0);
   const employeeOptions = Array.from(new Set((users.length ? users.map((user) => user.name) : rows.map((row) => row.employeeName)))).sort();
@@ -129,7 +129,7 @@ export function Timesheets() {
       body: JSON.stringify({ timesheetId: target?._id, message: adjustmentMessage })
     });
     setAdjustmentMessage("");
-    setNotice("Adjustment request sent to managers and administrators.");
+    setNotice("Timesheet correction requested.");
     await loadTimesheets();
   }
 
@@ -303,7 +303,14 @@ export function Timesheets() {
             <tbody>
               {filtered.map((row) => (
                 <tr key={row._id} className="border-b last:border-0">
-                  <td className="py-3 pr-4 font-medium">{row.employeeName}</td>
+                  <td className="py-3 pr-4 font-medium">
+                    {row.employeeName}
+                    {row.adjustmentReason && (
+                      <p className="mt-1 max-w-sm whitespace-pre-wrap break-words text-xs font-normal text-mutedForeground">
+                        <strong>Adjustment requested</strong> {row.adjustmentReason}
+                      </p>
+                    )}
+                  </td>
                   <td className="py-3 pr-4">{row.date}</td>
                   <td className="py-3 pr-4">{row.clockIn}</td>
                   <td className="py-3 pr-4">{row.clockOut ?? "Active"}</td>

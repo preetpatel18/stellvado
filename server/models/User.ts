@@ -17,7 +17,6 @@ const userSchema = new Schema(
     profilePicture: { type: String, default: "" },
     notificationPreferences: {
       inApp: { type: Boolean, default: true },
-      messages: { type: Boolean, default: true },
       requests: { type: Boolean, default: true },
       operations: { type: Boolean, default: true },
       security: { type: Boolean, default: true }
@@ -27,3 +26,12 @@ const userSchema = new Schema(
 );
 
 export const User = mongoose.model("User", userSchema);
+
+export function serializeNotificationPreferences(preferences?: InstanceType<typeof User>["notificationPreferences"]) {
+  return {
+    inApp: preferences?.inApp ?? true,
+    requests: preferences?.requests ?? true,
+    operations: preferences?.operations ?? true,
+    security: preferences?.security ?? true
+  };
+}
