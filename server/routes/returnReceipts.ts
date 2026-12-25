@@ -1,3 +1,4 @@
+import { suggestPackageCount } from "../utils/receiptOcr.js";
 import { Router } from "express";
 import { isValidObjectId } from "mongoose";
 import { z } from "zod";
@@ -52,6 +53,7 @@ router.post("/", requireAuth, async (req: AuthRequest, res, next) => {
     const receipt = await ReturnReceipt.create({
       store: req.user.store, createdBy: req.user.id, image: parsed.data.image,
       suggestedColor: suggestReceiptColor(recognized ?? ""),
+      suggestedCount: suggestPackageCount(recognized ?? ""),
       ocrStatus: recognized === null ? "unavailable" : "read"
     });
     const safe = receipt.toObject();
@@ -62,11 +64,11 @@ router.post("/", requireAuth, async (req: AuthRequest, res, next) => {
 
 router.patch("/:id", requireAuth, async (req: AuthRequest, res, next) => {
   try {
-    const parsed = z.object({ color: colors }).safeParse(req.body);
+    const parsed = z.object({ color: colors, packageCount: z.number().int().nonnegative().safe().nullable().optional() }).safeParse(req.body);
     if (!parsed.success) return res.status(400).json({ message: "Choose a valid box color" });
     if (!isValidObjectId(req.params.id)) return res.status(404).json({ message: "Receipt not found" });
     const receipt = await ReturnReceipt.findOneAndUpdate(
-      { _id: req.params.id, ...storeFilter(req) }, { color: parsed.data.color }, { new: true, runValidators: true }
+      { _id: req.params.id, ...storeFilter(req) }, { color: parsed.data.color, ...(parsed.data.packageCount !== undefined ? { packageCount: parsed.data.packageCount } : {}) }, { new: true, runValidators: true }
     );
     if (!receipt) return res.status(404).json({ message: "Receipt not found" });
     res.json(receipt);

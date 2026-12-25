@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { apiFetch } from "../lib/api";
 
 type Color = "Red" | "Green" | "Blue" | "Unknown";
-type Receipt = { _id: string; color: Color; suggestedColor: Color; ocrStatus: "read" | "unavailable"; createdAt: string; image?: string };
+type Receipt = { _id: string; color: Color; suggestedColor: Color; ocrStatus: "read" | "unavailable"; createdAt: string; image?: string; packageCount?: number | null; suggestedCount?: number | null };
 const colors: Color[] = ["Red", "Green", "Blue", "Unknown"];
 
 function preparePhoto(file: File): Promise<string> {
@@ -33,6 +33,9 @@ export function ReturnReceipts() {
   const [selected, setSelected] = useState<Receipt | null>(null);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
+  const [countInput, setCountInput] = useState("");
+  const [colorInput, setColorInput] = useState<Color>("Unknown");
+  useEffect(() => { setColorInput(selected?.color ?? "Unknown"); setCountInput(selected?.packageCount == null ? "" : String(selected.packageCount)); }, [selected]);
   useEffect(() => {
     void apiFetch<Receipt[]>("/return-receipts").then(setItems).catch((error: Error) => setNotice(error.message));
   }, []);
@@ -51,22 +54,23 @@ export function ReturnReceipts() {
       const created = await apiFetch<Receipt>("/return-receipts", { method: "POST", body: JSON.stringify({ image }) });
       setItems((current) => [created, ...current].slice(0, 50));
       setSelected({ ...created, image });
-      setNotice("Photo saved. Check the suggestion and choose the box color.");
+      setNotice("Photo saved. Review and correct the color and package count, then confirm the details.");
     } catch (error) { setNotice(error instanceof Error ? error.message : "Could not save photo"); }
     finally { setBusy(false); }
   }
 
-  async function choose(color: Color) {
+  async function choose(color: Color, packageCount?: number | null) {
     if (!selected) return;
     setBusy(true); setNotice("");
     try {
-      const updated = await apiFetch<Receipt>(`/return-receipts/${selected._id}`, { method: "PATCH", body: JSON.stringify({ color }) });
+      const updated = await apiFetch<Receipt>(`/return-receipts/${selected._id}`, { method: "PATCH", body: JSON.stringify({ color, packageCount }) });
       setItems((current) => current.map((item) => item._id === updated._id ? updated : item));
       setSelected((current) => current ? { ...updated, image: current.image } : null);
-      setNotice("Box color saved.");
-    } catch (error) { setNotice(error instanceof Error ? error.message : "Could not save color"); }
+      setNotice("Receipt details saved.");
+    } catch (error) { setNotice(error instanceof Error ? error.message : "Could not save receipt details"); }
     finally { setBusy(false); }
   }
+  function saveCount() { if (!selected) return; if (countInput !== "" && (!/^\d+$/.test(countInput) || !Number.isSafeInteger(Number(countInput)))) { setNotice("Enter a non-negative whole number or leave it blank."); return; } void choose(colorInput, countInput === "" ? null : Number(countInput)); }
 
   return (
     <div className="space-y-6">
@@ -93,10 +97,14 @@ export function ReturnReceipts() {
           </p>
           <p className="mt-4 font-semibold">Choose the box color</p>
           <div className="mt-2 flex flex-wrap gap-2">
-            {colors.map((color) => <button key={color} type="button" disabled={busy} aria-pressed={selected.color === color}
-              className={`rounded-lg border px-4 py-2 text-sm font-semibold ${selected.color === color ? "bg-slate-900 text-white" : "bg-white text-slate-900"}`}
-              onClick={() => void choose(color)}>{color}</button>)}
+            {colors.map((color) => <button key={color} type="button" disabled={busy} aria-pressed={colorInput === color}
+              className={`rounded-lg border px-4 py-2 text-sm font-semibold ${colorInput === color ? "bg-slate-900 text-white" : "bg-white text-slate-900"}`}
+              onClick={() => setColorInput(color)}>{color}</button>)}
           </div>
+        <p className="mt-4 text-sm">Suggested package count: {selected.suggestedCount ?? "Not found"}. Check the receipt before saving.</p>
+        <label className="block font-semibold" htmlFor="package-count">Packages packed in this box</label>
+        <input id="package-count" className="rounded border px-3 py-2" type="text" inputMode="numeric" value={countInput} disabled={busy} onChange={(event) => setCountInput(event.target.value)} />
+        <button className="ml-2 rounded border px-4 py-2" type="button" disabled={busy} onClick={saveCount}>Confirm details</button>
         </section>
       )}
       <section className="rounded-xl border bg-white p-5 shadow-sm">
@@ -105,7 +113,7 @@ export function ReturnReceipts() {
         {items.length === 0 ? <p className="text-sm">No receipts to show.</p> : (
           <ul className="divide-y">
             {items.map((item) => <li key={item._id} className="flex flex-wrap items-center justify-between gap-3 py-3">
-              <span>{new Date(item.createdAt).toLocaleString()} · {item.color}</span>
+            <span>{new Date(item.createdAt).toLocaleString()} · {item.color} · {item.packageCount == null ? "Count not confirmed" : item.packageCount + " packages"}</span>
               <button type="button" className="rounded-lg border px-3 py-2 text-sm font-semibold" disabled={busy} onClick={() => void view(item._id)}>View photo</button>
             </li>)}
           </ul>

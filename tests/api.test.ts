@@ -189,3 +189,18 @@ test("return receipt photos are saved and can be viewed by the same store", asyn
   assert.equal(detail.status, 200);
   assert.equal((await detail.json()).image, image);
 });
+
+test("receipt confirmation validates count and scopes updates", async (t) => {
+  const { user, headers } = signedIn(t, "Employee");
+  const id = new Types.ObjectId();
+  let scoped: unknown;
+  let changes: any;
+  t.mock.method(ReturnReceipt.collection, "findOneAndUpdate", async (filter: any, update: any) => { scoped = filter.store; changes = update.$set; return { _id: id, store: user.store, color: "Blue", packageCount: 7 }; });
+  const invalid = await fetch(`${apiUrl}/return-receipts/${id}`, { method: "PATCH", headers, body: JSON.stringify({ color: "Blue", packageCount: -1 }) });
+  assert.equal(invalid.status, 400);
+  const valid = await fetch(`${apiUrl}/return-receipts/${id}`, { method: "PATCH", headers, body: JSON.stringify({ color: "Blue", packageCount: 7 }) });
+  assert.equal(valid.status, 200);
+  assert.equal(String(scoped), String(user.store));
+  assert.equal(changes.packageCount, 7);
+  assert.equal(changes.color, "Blue");
+});
