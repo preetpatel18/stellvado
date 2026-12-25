@@ -18,7 +18,7 @@ import storeRoutes from "./routes/stores.js";
 import returnReceiptRoutes from "./routes/returnReceipts.js";
 import { requireAuth, type AuthRequest } from "./middleware/auth.js";
 
-const defaultClientOrigins = ["http://localhost:5173", "https://ups-store.vercel.app"];
+const defaultClientOrigins = ["http://localhost:5173", "https://ups-store.vercel.app", "https://stellvado.vercel.app"];
 export const app = express();
 const allowedOrigins = parseAllowedOrigins(process.env.CLIENT_ORIGIN);
 const allowedOriginSet = new Set(allowedOrigins);
