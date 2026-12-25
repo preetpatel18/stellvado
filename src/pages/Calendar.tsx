@@ -127,7 +127,7 @@ export function Calendar() {
         setNotice(`${created.length} shift${created.length === 1 ? "" : "s"} scheduled.`);
         return;
       }
-      const created = await apiFetch<CalendarEvent>("/calendar-events", {
+      await apiFetch<CalendarEvent>("/calendar-events", {
         method: "POST",
         body: JSON.stringify({ title: "Available to work", type: "Availability", date: selection.date, ...times, comments })
       });

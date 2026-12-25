@@ -26,7 +26,7 @@ export function ProblemLog() {
   const [draft, setDraft] = useState({ category: "", priority: "High" as ProblemLog["priority"], description: "" });
 
   useEffect(() => {
-    void apiFetch<ProblemLog[]>("/problem-logs").then(setProblems);
+    void apiFetch<ProblemLog[]>("/problem-logs").then(setProblems).catch((error) => setNotice(error instanceof Error ? error.message : "Could not load problems"));
   }, []);
 
   async function createProblem() {

@@ -108,7 +108,6 @@ router.post("/clock-out", requireAuth, requireEmployee, async (req: AuthRequest,
     return res.status(404).json({ message: "No active clock-in found" });
   }
 
-  const now = new Date();
   row.clockOut = currentTime();
   let breakMinutes = storedBreakMinutes(row.breakTime);
   if (row.breakIn && !row.breakOut) {
