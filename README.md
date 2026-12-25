@@ -94,10 +94,9 @@ For a no-card/free test deployment, create the Web Service manually and choose R
 Manual Render settings:
 
 ```txt
-Runtime: Node
+Runtime: Docker
 Instance Type: Free
-Build Command: npm run build:api
-Start Command: npm run start:api
+Dockerfile Path: ./Dockerfile
 Health Check Path: /api/health
 ```
 
@@ -215,7 +214,7 @@ Demo logins are only created when `SEED_DEMO_DATA=true` is set:
 
 Store staff can use Return Receipts to capture or choose a photo, save it, view recent photos, and confirm a box color. Photos are stored in the database with the store and user IDs; reads and updates are scoped to the signed-in store. The browser converts and downsizes images before upload, and the API accepts JPEG or PNG data up to 3 MB. Camera capture requires a supported browser and a secure context (HTTPS or localhost).
 
-Text reading uses the `tesseract` executable and English language data on the API server's PATH. The included Render Node blueprint does not install Tesseract. If it is unavailable, busy, or times out, the photo is still saved and staff can enter the details manually. OCR only suggests a unique literal red, green, or blue word and an unambiguous package count near a package label; these are tentative, not a verified routing rule. Staff must check the receipt and store procedure, correct the color and count, and confirm the details.
+Text reading uses the `tesseract` executable and English language data on the API server's PATH. The included Render Docker blueprint installs Tesseract and English data. If it is unavailable, busy, or times out, the photo is still saved and staff can enter the details manually. OCR only suggests a unique literal red, green, or blue word and an unambiguous package count near a package label; these are tentative, not a verified routing rule. Staff must check the receipt and store procedure, correct the color and count, and confirm the details.
 
 ## Public homepage contact
 

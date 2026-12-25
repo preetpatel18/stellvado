@@ -1,14 +1,10 @@
 services:
   - type: web
     name: storeops-api
-    env: node
+    runtime: docker
     plan: free
-    buildCommand: npm run build:api
-    startCommand: npm run start:api
     healthCheckPath: /api/health
     envVars:
-      - key: NODE_VERSION
-        value: 20
       - key: HOST
         value: 0.0.0.0
       - key: MONGODB_URI
