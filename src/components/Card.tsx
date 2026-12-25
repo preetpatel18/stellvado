@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "../lib/utils";
 
 export function Card({ children, className }: { children: ReactNode; className?: string }) {
-  return <section className={cn("glass-panel min-w-0 rounded-xl border border-white/70 p-4 shadow-soft dark:border-white/10", className)}>{children}</section>;
+  return <section className={cn("glass-panel min-w-0 rounded-[1.5rem] border border-white/70 p-5 shadow-soft dark:border-white/10", className)}>{children}</section>;
 }
 
 export function CardTitle({ title, detail }: { title: string; detail?: string }) {
