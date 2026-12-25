@@ -406,7 +406,7 @@ export function Auth() {
           <FooterColumn title="Management" links={["Staff Directory", "Problem Log", "Audit Logs", "Settings"]} openAccess={openAccess} />
           <FooterColumn title="Account" links={["Sign In", "Password Reset", "Security"]} openAccess={openAccess} />
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-6 text-xs text-zinc-600">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-6 text-xs text-zinc-400">
           <p>© 2026 Stellvado Portal. Authorized access only.</p>
           <p>Built for secure internal operations.</p>
         </div>
@@ -415,7 +415,7 @@ export function Auth() {
 
       {isAccessOpen ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 px-4 backdrop-blur-md" role="dialog" aria-modal="true" aria-label="Portal access">
-          <div className="relative w-full max-w-[440px] border border-white/10 bg-[#080808] p-7 text-white shadow-2xl sm:p-10">
+          <div className="relative w-full max-w-[440px] rounded-[2rem] border border-white/10 bg-[#27272a] p-7 text-white shadow-2xl sm:p-10">
             <button className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center text-zinc-500 shadow-none hover:text-white" type="button" onClick={closeAccess} aria-label="Close sign in">
               <X className="h-5 w-5" />
             </button>
@@ -426,7 +426,7 @@ export function Auth() {
             </div>
 
             <h2 className="text-2xl font-bold tracking-tight">{authMode === "signin" ? "Welcome back" : authMode === "forgot" ? "Recover access" : "Reset password"}</h2>
-            <p className="mt-2 text-sm text-zinc-500">
+            <p className="mt-2 text-sm text-zinc-400">
               {authMode === "signin"
                 ? "Sign in to your store operations account."
                 : authMode === "forgot"
@@ -438,11 +438,11 @@ export function Auth() {
               <form className="mt-8 space-y-5" onSubmit={submit}>
                 <DarkUsernameField value={form.identifier} onChange={(identifier) => setForm({ ...form, identifier })} />
                 <label className="block">
-                  <span className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.1em] text-zinc-500">Password</span>
+                  <span className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.1em] text-zinc-400">Password</span>
                   <div className="relative">
                     <LockKeyhole className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
                     <input
-                      className="h-12 w-full border border-white/10 bg-[#111] pl-10 pr-11 text-sm text-white outline-none focus:border-white"
+                      className="h-12 w-full rounded-xl border border-white/10 bg-[#111] pl-10 pr-11 text-sm text-white outline-none focus:border-white"
                       type={showPassword ? "text" : "password"}
                       value={form.password}
                       onChange={(event) => setForm({ ...form, password: event.target.value })}
@@ -454,17 +454,17 @@ export function Auth() {
                   </div>
                 </label>
                 <div className="flex items-center justify-between">
-                  <p className="text-xs text-zinc-600">Managed accounts only.</p>
-                  <button className="border-b border-white/10 text-xs text-zinc-500 shadow-none hover:text-white" type="button" onClick={() => { setMessage(""); setAuthMode("forgot"); }}>
+                  <p className="text-xs text-zinc-400">Managed accounts only.</p>
+                  <button className="border-b border-white/10 text-xs text-zinc-400 shadow-none hover:text-white" type="button" onClick={() => { setMessage(""); setAuthMode("forgot"); }}>
                     Forgot password?
                   </button>
                 </div>
-                <button className="flex w-full items-center justify-center gap-2 border border-white/10 bg-white/[0.03] px-3 py-3 text-center text-xs font-semibold text-zinc-200 shadow-none hover:border-white/40" type="button" onClick={showAccountContact}>
+                <button className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-3 text-center text-xs font-semibold text-zinc-200 shadow-none hover:border-white/40" type="button" onClick={showAccountContact}>
                   <Mail className="h-4 w-4" />
                   Need an account? Contact preetpatel1862@gmail.com
                 </button>
                 <Alert message={message} tone={messageTone} />
-                <button className="w-full bg-white py-3 text-sm font-semibold text-black shadow-none hover:bg-zinc-200" type="submit">
+                <button className="w-full rounded-full bg-white py-3 text-sm font-semibold text-black shadow-none hover:bg-zinc-200" type="submit">
                   Sign In to Portal
                 </button>
               </form>
@@ -474,7 +474,7 @@ export function Auth() {
               <div className="mt-8 space-y-5">
                 <DarkUsernameField value={form.identifier} onChange={(identifier) => setForm({ ...form, identifier })} />
                 <Alert message={message} tone={messageTone} />
-                <button className="w-full bg-white py-3 text-sm font-semibold text-black shadow-none hover:bg-zinc-200" type="button" onClick={() => void requestPasswordReset()}>
+                <button className="w-full rounded-full bg-white py-3 text-sm font-semibold text-black shadow-none hover:bg-zinc-200" type="button" onClick={() => void requestPasswordReset()}>
                   Request Reset
                 </button>
                 <button className="w-full border border-white/10 py-3 text-sm text-zinc-400 shadow-none hover:border-white hover:text-white" type="button" onClick={() => { setMessage(""); setAuthMode("signin"); }}>
@@ -486,15 +486,15 @@ export function Auth() {
             {authMode === "reset" ? (
               <div className="mt-8 space-y-5">
                 <label className="block">
-                  <span className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.1em] text-zinc-500">Reset Token</span>
-                  <input className="h-12 w-full border border-white/10 bg-[#111] px-3 text-sm text-white outline-none focus:border-white" value={resetToken} onChange={(event) => setResetToken(event.target.value)} placeholder="Paste reset token" />
+                  <span className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.1em] text-zinc-400">Reset Token</span>
+                  <input className="h-12 w-full rounded-xl border border-white/10 bg-[#111] px-3 text-sm text-white outline-none focus:border-white" value={resetToken} onChange={(event) => setResetToken(event.target.value)} placeholder="Paste reset token" />
                 </label>
                 <label className="block">
-                  <span className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.1em] text-zinc-500">New Password</span>
-                  <input className="h-12 w-full border border-white/10 bg-[#111] px-3 text-sm text-white outline-none focus:border-white" type="password" value={resetPassword} onChange={(event) => setResetPassword(event.target.value)} placeholder="New strong password" />
+                  <span className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.1em] text-zinc-400">New Password</span>
+                  <input className="h-12 w-full rounded-xl border border-white/10 bg-[#111] px-3 text-sm text-white outline-none focus:border-white" type="password" value={resetPassword} onChange={(event) => setResetPassword(event.target.value)} placeholder="New strong password" />
                 </label>
                 <Alert message={message} tone={messageTone} />
-                <button className="w-full bg-white py-3 text-sm font-semibold text-black shadow-none hover:bg-zinc-200" type="button" onClick={() => void completePasswordReset()}>
+                <button className="w-full rounded-full bg-white py-3 text-sm font-semibold text-black shadow-none hover:bg-zinc-200" type="button" onClick={() => void completePasswordReset()}>
                   Reset Password
                 </button>
                 <button className="w-full border border-white/10 py-3 text-sm text-zinc-400 shadow-none hover:border-white hover:text-white" type="button" onClick={() => { setMessage(""); setAuthMode("signin"); }}>
@@ -540,11 +540,11 @@ function FooterColumn({ title, links, openAccess }: { title: string; links: stri
 function DarkUsernameField({ value, onChange }: { value: string; onChange: (value: string) => void }) {
   return (
     <label className="block">
-      <span className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.1em] text-zinc-500">Username or Email</span>
+      <span className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.1em] text-zinc-400">Username or Email</span>
       <div className="relative">
         <UserCircle className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
         <input
-          className="h-12 w-full border border-white/10 bg-[#111] pl-10 pr-3 text-sm text-white outline-none focus:border-white"
+          className="h-12 w-full rounded-xl border border-white/10 bg-[#111] pl-10 pr-3 text-sm text-white outline-none focus:border-white"
           value={value}
           onChange={(event) => onChange(event.target.value)}
           placeholder="username or email"
