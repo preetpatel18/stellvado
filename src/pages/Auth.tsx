@@ -77,7 +77,7 @@ const steps = [
   {
     number: "01",
     title: "Store is created",
-    description: "Preet provisions the UPS Store record and connects the store to its own data environment."
+    description: "Preet provisions the store record and connects the store to its own data environment."
   },
   {
     number: "02",
@@ -203,9 +203,9 @@ export function Auth() {
   return (
     <main className="min-h-screen bg-[#080808] text-white">
       <nav className="fixed inset-x-0 top-0 z-40 flex h-[62px] items-center justify-between border-b border-white/10 bg-[#080808]/95 px-4 backdrop-blur-xl sm:px-8 lg:px-[6%]">
-        <a className="flex items-center gap-3 shadow-none" href="#top" aria-label="StoreOps home">
-          <span className="flex h-8 w-8 items-center justify-center bg-white text-[10px] font-bold tracking-tight text-black">SO</span>
-          <span className="font-semibold tracking-tight">StoreOps <span className="font-normal text-zinc-500">/ Internal</span></span>
+        <a className="flex items-center gap-3 shadow-none" href="#top" aria-label="Stellvado home">
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white text-[10px] font-bold tracking-tight text-black">S</span>
+          <span className="font-semibold tracking-tight">Stellvado <span className="font-normal text-zinc-500">/ Internal</span></span>
           <span className="hidden bg-white/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-zinc-500 sm:inline-flex">v2.0</span>
         </a>
         <div className="hidden items-center gap-7 text-sm text-zinc-500 md:flex">
@@ -214,7 +214,7 @@ export function Auth() {
           <a className="shadow-none hover:text-white" href="#access-info">Access</a>
         </div>
         <div className="flex items-center gap-2">
-          <button className="hidden bg-white px-5 py-2 text-sm font-semibold text-black shadow-none hover:bg-zinc-200 sm:inline-flex" onClick={() => openAccess()}>
+          <button className="hidden rounded-full bg-white px-5 py-2 text-sm font-semibold text-black shadow-none hover:bg-zinc-200 sm:inline-flex" onClick={() => openAccess()}>
             Sign In
           </button>
           <button className="flex h-10 w-10 items-center justify-center border border-white/10 text-white shadow-none md:hidden" aria-label="Open access menu" onClick={() => openAccess()}>
@@ -223,8 +223,8 @@ export function Auth() {
         </div>
       </nav>
 
-      <section id="top" className="grid min-h-screen pt-[62px] lg:grid-cols-2">
-        <div className="relative flex min-h-[calc(100vh-62px)] flex-col justify-center overflow-hidden border-b border-white/10 px-6 py-16 sm:px-10 lg:border-b-0 lg:border-r lg:px-[10%]">
+      <section id="top" className="mx-auto grid max-w-[1600px] gap-3 px-3 pb-3 pt-[74px] lg:min-h-screen lg:grid-cols-2">
+        <div className="relative flex min-h-[calc(100vh-86px)] flex-col justify-center overflow-hidden rounded-[2rem] bg-[#e9e8e2] px-6 py-16 text-zinc-950 sm:px-10 lg:px-[10%]">
           <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.08)_1px,transparent_1px)] bg-[size:52px_52px] opacity-25" />
           <div className="relative z-10">
             <p className="mb-8 inline-flex items-center gap-2 border border-white/10 px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
@@ -233,29 +233,29 @@ export function Auth() {
             </p>
             <h1 className="max-w-3xl text-[clamp(3rem,6vw,5.6rem)] font-bold leading-[0.92] tracking-[-0.05em]">
               Run your
-              <span className="block text-transparent [-webkit-text-stroke:1px_white]">stores.</span>
+              <span className="block text-zinc-500">stores.</span>
               Your way.
             </h1>
             <p className="mt-7 max-w-md text-sm leading-7 text-zinc-500 sm:text-base">
-              A single secure portal for UPS Store-style administrators, managers, and employees to manage timesheets, scheduling, inventory, print jobs, and daily issues.
+              A single secure portal for store administrators, managers, and employees to manage timesheets, scheduling, inventory, print jobs, and daily issues.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
-              <button className="bg-white px-7 py-3 text-sm font-semibold text-black shadow-none hover:-translate-y-0.5 hover:bg-zinc-200" onClick={() => openAccess()}>
+              <button className="rounded-full bg-zinc-900 px-7 py-3 text-sm font-semibold text-white shadow-none transition hover:-translate-y-0.5 hover:bg-zinc-700" onClick={() => openAccess()}>
                 Sign In to Your Portal
               </button>
-              <a className="border border-white/10 px-7 py-3 text-sm font-medium text-white shadow-none hover:border-white hover:bg-white/5" href="#platform">
+              <a className="rounded-full border border-zinc-400 px-7 py-3 text-sm font-medium text-zinc-900 shadow-none transition hover:border-zinc-900 hover:bg-white/60" href="#platform">
                 See What&apos;s Inside
               </a>
             </div>
           </div>
         </div>
 
-        <div id="access-info" className="flex flex-col justify-center bg-[#111] px-6 py-14 sm:px-10 lg:px-[8%]">
-          <div className="rounded-[2rem] border border-white/10 bg-[#080808] p-7 shadow-2xl shadow-black/35 sm:p-9">
+        <div id="access-info" className="flex flex-col justify-center rounded-[2rem] bg-[#282828] px-6 py-14 sm:px-10 lg:px-[8%]">
+          <div className="rounded-[1.75rem] border border-white/10 bg-white/5 p-7 shadow-2xl shadow-black/20 sm:p-9">
             <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-600">Portal Access</p>
             <LockKeyhole className="mb-7 h-12 w-12 text-white" />
             <h2 className="text-4xl font-bold tracking-[-0.04em]">Authorized users only.</h2>
-            <p className="mt-5 text-sm leading-7 text-zinc-500">
+            <p className="mt-5 text-sm leading-7 text-zinc-300">
               If your account already exists, sign in with the username or email assigned to you.
             </p>
             <button className="mt-8 inline-flex items-center gap-2 bg-white px-7 py-3 text-sm font-semibold text-black shadow-none hover:bg-zinc-200" onClick={() => openAccess()}>
@@ -264,7 +264,7 @@ export function Auth() {
             </button>
 
             <div className="mt-8 rounded-[1.5rem] border border-white/10 bg-white/[0.04] p-5 shadow-xl shadow-black/20">
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-zinc-600">Need an account?</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-zinc-300">Need an account?</p>
               <p className="mt-3 text-sm leading-6 text-zinc-400">
                 Contact Preet Patel directly and include your store name, role, and the access you need.
               </p>
@@ -395,11 +395,11 @@ export function Auth() {
         <div className="grid gap-10 border-b border-white/10 pb-10 lg:grid-cols-[2fr_1fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-3">
-              <span className="flex h-8 w-8 items-center justify-center bg-white text-[10px] font-bold text-black">SO</span>
-              <span className="font-semibold tracking-tight">StoreOps <span className="font-normal text-zinc-600">/ Internal</span></span>
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white text-[10px] font-bold text-black">S</span>
+              <span className="font-semibold tracking-tight">Stellvado <span className="font-normal text-zinc-600">/ Internal</span></span>
             </div>
             <p className="mt-4 max-w-xs text-xs leading-6 text-zinc-600">
-              Internal operations platform for UPS Store-style administrators, managers, and employees.
+              Internal operations platform for store administrators, managers, and employees.
             </p>
           </div>
           <FooterColumn title="Operations" links={["Timesheets", "Scheduling", "Print Jobs", "Inventory"]} openAccess={openAccess} />
@@ -407,7 +407,7 @@ export function Auth() {
           <FooterColumn title="Account" links={["Sign In", "Password Reset", "Security"]} openAccess={openAccess} />
         </div>
         <div className="flex flex-wrap items-center justify-between gap-3 pt-6 text-xs text-zinc-600">
-          <p>© 2026 StoreOps Portal. Authorized access only.</p>
+          <p>© 2026 Stellvado Portal. Authorized access only.</p>
           <p>Built for secure internal operations.</p>
         </div>
         </div>
@@ -421,8 +421,8 @@ export function Auth() {
             </button>
 
             <div className="mb-8 flex items-center gap-3">
-              <span className="flex h-8 w-8 items-center justify-center bg-white text-[10px] font-bold text-black">SO</span>
-              <span className="font-semibold tracking-tight">StoreOps Portal</span>
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white text-[10px] font-bold text-black">S</span>
+              <span className="font-semibold tracking-tight">Stellvado Portal</span>
             </div>
 
             <h2 className="text-2xl font-bold tracking-tight">{authMode === "signin" ? "Welcome back" : authMode === "forgot" ? "Recover access" : "Reset password"}</h2>
@@ -547,7 +547,7 @@ function DarkUsernameField({ value, onChange }: { value: string; onChange: (valu
           className="h-12 w-full border border-white/10 bg-[#111] pl-10 pr-3 text-sm text-white outline-none focus:border-white"
           value={value}
           onChange={(event) => onChange(event.target.value)}
-          placeholder="username or name@storeops.com"
+          placeholder="username or email"
         />
       </div>
     </label>

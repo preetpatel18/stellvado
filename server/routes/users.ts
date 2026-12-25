@@ -107,7 +107,7 @@ router.post("/", requireAuth, requireRole("Manager"), async (req: AuthRequest, r
     return res.status(403).json({ message: "Only the platform owner can create store administrators." });
   }
   if (parsed.data.role === "Administrator" && req.user!.role === "Owner" && !parsed.data.storeName?.trim() && !parsed.data.assignedStoreId) {
-    return res.status(400).json({ message: "Enter the UPS store name or select an existing UPS store for this administrator." });
+    return res.status(400).json({ message: "Enter the store name or select an existing store for this administrator." });
   }
   const passwordCheck = validatePasswordStrength(parsed.data.password);
   if (!passwordCheck.valid) {
@@ -240,14 +240,14 @@ async function resolveTargetStore(req: AuthRequest, data: z.infer<typeof createU
     if (data.assignedStoreId) {
       const existingStore = await Store.findById(data.assignedStoreId);
       if (!existingStore) {
-        throw new Error("Selected UPS store was not found.");
+        throw new Error("Selected store was not found.");
       }
       return { store: existingStore._id, storeName: existingStore.name };
     }
 
     const name = data.storeName?.trim();
     if (!name) {
-      throw new Error("Enter the UPS store name for this administrator.");
+      throw new Error("Enter the store name for this administrator.");
     }
     const code = (data.storeCode?.trim() || slugStoreName(name)).toLowerCase();
     const draft = {
@@ -269,11 +269,11 @@ async function resolveTargetStore(req: AuthRequest, data: z.infer<typeof createU
 
   if (req.user!.role === "Owner") {
     if (!data.assignedStoreId) {
-      throw new Error("Select a UPS store for this staff member.");
+      throw new Error("Select a store for this staff member.");
     }
     const store = await Store.findById(data.assignedStoreId);
     if (!store) {
-      throw new Error("Selected UPS store was not found.");
+      throw new Error("Selected store was not found.");
     }
     return { store: store._id, storeName: store.name };
   }

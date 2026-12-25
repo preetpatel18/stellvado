@@ -118,3 +118,7 @@ a:hover {
   scrollbar-width: thin;
   scrollbar-color: hsl(var(--border)) transparent;
 }
+/* Portal landing refinements */
+section#top > div:first-child { background: linear-gradient(135deg, #f5f4f0, #deddd7); }
+#access-info p { color: #d4d4d8; }
+#access-info button, #access-info a { border-radius: 9999px; }

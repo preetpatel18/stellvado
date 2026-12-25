@@ -81,7 +81,7 @@ function OwnerDashboard() {
       setStores(await apiFetch<StorePortfolio[]>("/stores"));
       setNotice("");
     } catch (error) {
-      setNotice(error instanceof Error ? error.message : "Unable to load UPS Store portfolio.");
+      setNotice(error instanceof Error ? error.message : "Unable to load store portfolio.");
     } finally {
       setLoading(false);
     }
@@ -92,13 +92,13 @@ function OwnerDashboard() {
   }, [loadStores]);
 
   async function removeStore(store: StorePortfolio) {
-    if (!window.confirm(`Delete ${store.name}? This removes the UPS Store, assigned staff, sessions, and store records. This cannot be undone.`)) return;
+    if (!window.confirm(`Delete ${store.name}? This removes the store, assigned staff, sessions, and store records. This cannot be undone.`)) return;
     try {
       await apiFetch(`/stores/${store.id}`, { method: "DELETE" });
       setStores((current) => current.filter((item) => item.id !== store.id));
       setNotice(`${store.name} was deleted.`);
     } catch (error) {
-      setNotice(error instanceof Error ? error.message : "Could not delete UPS Store.");
+      setNotice(error instanceof Error ? error.message : "Could not delete store.");
     }
   }
 
@@ -114,7 +114,7 @@ function OwnerDashboard() {
       {notice ? <p className="rounded-2xl border bg-white/80 px-4 py-3 text-sm text-mutedForeground shadow-sm dark:bg-zinc-900/80">{notice}</p> : null}
 
       <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        <MetricCard icon={Building2} label="UPS Stores Sold" value={stores.length} detail={`${totals.active} active websites`} />
+        <MetricCard icon={Building2} label="Stores Sold" value={stores.length} detail={`${totals.active} active websites`} />
         <MetricCard icon={CreditCard} label="Subscriptions" value={totals.subscriptions} detail="Monthly accounts" />
         <MetricCard icon={DollarSign} label="Monthly Revenue" value={money(totals.monthlyRevenue)} detail="Expected subscription billing" />
         <MetricCard icon={CalendarClock} label="Overdue Payments" value={totals.overdue} detail="Need follow-up" />
@@ -122,7 +122,7 @@ function OwnerDashboard() {
 
       <Card>
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <CardTitle title="UPS Store Portfolio" detail="Websites sold, billing status, and assigned store leadership" />
+          <CardTitle title="Store Portfolio" detail="Websites sold, billing status, and assigned store leadership" />
           <button className="inline-flex h-10 items-center gap-2 rounded-2xl border bg-white/80 px-3 text-sm shadow-sm hover:bg-white dark:bg-zinc-900/80 dark:hover:bg-zinc-900" onClick={() => void loadStores()}>
             <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
             Refresh
@@ -173,7 +173,7 @@ function OwnerDashboard() {
           ))}
           {!stores.length ? (
             <div className="rounded-3xl border border-dashed bg-white/50 p-8 text-center text-sm text-mutedForeground dark:bg-zinc-900/50 xl:col-span-2">
-              No UPS Stores are in the portfolio yet. Create a store administrator from Management or Settings to start a new store record.
+              No Stores are in the portfolio yet. Create a store administrator from Management or Settings to start a new store record.
             </div>
           ) : null}
         </div>
@@ -196,7 +196,7 @@ function StoreDashboard({ role }: { role: Role }) {
     <div className="mx-auto w-full max-w-7xl space-y-5">
       {notice ? <p className="rounded-2xl border bg-white/80 px-4 py-3 text-sm text-mutedForeground shadow-sm dark:bg-zinc-900/80">{notice}</p> : null}
       <Card>
-        <CardTitle title={role === "Employee" ? "My Store Dashboard" : "Store Dashboard"} detail="Current staff activity for this UPS Store" />
+        <CardTitle title={role === "Employee" ? "My Store Dashboard" : "Store Dashboard"} detail="Current staff activity for this store" />
         <div className="overflow-x-auto">
           <table className="w-full min-w-[680px] text-left text-sm">
             <thead className="border-b text-xs uppercase text-mutedForeground">

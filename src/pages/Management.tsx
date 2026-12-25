@@ -149,7 +149,7 @@ function OwnerManagement() {
       });
       setNewStoreDraft({ storeName: "", storeCode: "", storeNumber: "", address: "", name: "", username: "", email: "", password: "", role: "Administrator", paymentType: "Monthly Subscription", priceSold: "0", monthlySubscriptionPrice: "0", nextDueDate: "" });
       await loadStores();
-      setNotice("UPS Store and administrator created.");
+      setNotice("Store and administrator created.");
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Could not create store administrator.");
     }
@@ -188,7 +188,7 @@ function OwnerManagement() {
   }
 
   async function removeStore(store: OwnerStore) {
-    const confirmed = window.confirm(`Delete ${store.name}? This removes the UPS Store, assigned admins/managers/employees, sessions, and store records. This cannot be undone.`);
+    const confirmed = window.confirm(`Delete ${store.name}? This removes the store, assigned admins/managers/employees, sessions, and store records. This cannot be undone.`);
     if (!confirmed) return;
 
     try {
@@ -199,7 +199,7 @@ function OwnerManagement() {
       setStaffDraft((current) => ({ ...current, assignedStoreId: remaining[0]?.id ?? "" }));
       setNotice(`${store.name} was deleted.`);
     } catch (error) {
-      setNotice(error instanceof Error ? error.message : "Could not delete UPS Store.");
+      setNotice(error instanceof Error ? error.message : "Could not delete store.");
     }
   }
 
@@ -261,9 +261,9 @@ function OwnerManagement() {
       {notice ? <p className="rounded-2xl border bg-white/80 px-4 py-3 text-sm text-mutedForeground shadow-sm dark:bg-zinc-900/80">{notice}</p> : null}
 
       <Card>
-        <CardTitle title="Create New UPS Store" detail="Create the store tenant and first administrator login" />
+        <CardTitle title="Create New Store" detail="Create the store tenant and first administrator login" />
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-          <input className={ownerInputClass} placeholder="UPS store name" value={newStoreDraft.storeName} onChange={(event) => setNewStoreDraft({ ...newStoreDraft, storeName: event.target.value })} />
+          <input className={ownerInputClass} placeholder="store name" value={newStoreDraft.storeName} onChange={(event) => setNewStoreDraft({ ...newStoreDraft, storeName: event.target.value })} />
           <input className={ownerInputClass} placeholder="Store code" value={newStoreDraft.storeCode} onChange={(event) => setNewStoreDraft({ ...newStoreDraft, storeCode: event.target.value })} />
           <input className={ownerInputClass} placeholder="Store number" value={newStoreDraft.storeNumber} onChange={(event) => setNewStoreDraft({ ...newStoreDraft, storeNumber: event.target.value })} />
           <input className={ownerInputClass} placeholder="Address/location" value={newStoreDraft.address} onChange={(event) => setNewStoreDraft({ ...newStoreDraft, address: event.target.value })} />
@@ -286,7 +286,7 @@ function OwnerManagement() {
       </Card>
 
       <Card>
-        <CardTitle title="Add Admin or Manager" detail="Create regular login IDs for leadership inside a selected UPS Store" />
+        <CardTitle title="Add Admin or Manager" detail="Create regular login IDs for leadership inside a selected store" />
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-6">
           <select className={ownerInputClass} value={staffDraft.assignedStoreId || selectedStoreId} onChange={(event) => setStaffDraft({ ...staffDraft, assignedStoreId: event.target.value })}>
             {stores.map((store) => <option key={store.id} value={store.id}>{store.name}</option>)}
@@ -339,7 +339,7 @@ function OwnerManagement() {
 
       <div className="grid gap-4 xl:grid-cols-[320px_1fr]">
         <Card>
-          <CardTitle title="UPS Stores" detail="Select a store to manage staff and billing" />
+          <CardTitle title="Stores" detail="Select a store to manage staff and billing" />
           <div className="space-y-2">
             {stores.map((store) => (
               <button key={store.id} className={cn("w-full rounded-2xl border bg-white/65 p-3 text-left shadow-sm dark:bg-zinc-900/65", selectedStore?.id === store.id && "border-zinc-950 bg-white dark:border-white dark:bg-zinc-900")} onClick={() => setSelectedStoreId(store.id)}>

@@ -183,13 +183,13 @@ export function AppShell() {
 
   return (
     <div className="min-h-screen text-foreground">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-white/70 bg-white/75 shadow-soft backdrop-blur-xl dark:border-white/10 dark:bg-zinc-900/75 lg:block">
+      <aside className="fixed inset-y-4 left-4 z-30 hidden w-64 overflow-y-auto rounded-[1.75rem] border border-white/70 bg-white/85 shadow-soft backdrop-blur-xl dark:border-white/10 dark:bg-zinc-900/85 lg:block">
         <div className="flex h-16 items-center border-b border-white/70 px-5 dark:border-white/10">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primaryForeground shadow-soft">
             <ShieldCheck className="h-5 w-5" />
           </div>
           <div className="ml-3">
-            <p className="text-sm font-semibold">StoreOps Portal</p>
+            <p className="text-sm font-semibold">Stellvado Portal</p>
             <p className="text-xs text-mutedForeground">{roleDescriptions[role]}</p>
           </div>
         </div>
@@ -212,8 +212,8 @@ export function AppShell() {
         </nav>
       </aside>
 
-      <div className="lg:pl-64">
-        <header className="sticky top-0 z-20 border-b border-white/70 bg-white/78 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-zinc-900/78">
+      <div className="lg:pl-72">
+        <header className="sticky top-4 z-20 mx-4 mt-4 rounded-[1.5rem] border border-white/70 bg-white/78 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-zinc-900/78">
           <div className="flex min-h-16 flex-col gap-3 px-4 py-3 md:flex-row md:items-center md:justify-between lg:px-6">
             <div>
               <p className="text-xs uppercase tracking-[0.2em] text-mutedForeground">{role}</p>
