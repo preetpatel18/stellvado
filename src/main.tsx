@@ -12,12 +12,14 @@ import { ProblemLog } from "./pages/ProblemLog";
 import { RequestsOff } from "./pages/RequestsOff";
 import { Settings } from "./pages/Settings";
 import { Timesheets } from "./pages/Timesheets";
+import { ReturnReceipts } from "./pages/ReturnReceipts";
+import { Welcome } from "./pages/Welcome";
 import "./index.css";
 import { getSession, type Role } from "./lib/api";
 
 function ProtectedPortal() {
   const session = getSession();
-  return session ? <AppShell /> : <Navigate to="/auth" replace />;
+  return session ? <AppShell /> : <Navigate to="/welcome" replace />;
 }
 
 function RequireRole({ min, children }: { min: Role; children: React.ReactNode }) {
@@ -38,6 +40,7 @@ function StoreRoleOnly({ children }: { children: React.ReactNode }) {
 
 const router = createBrowserRouter([
   { path: "/auth", element: <Auth /> },
+  { path: "/welcome", element: <Welcome /> },
   {
     path: "/",
     element: <ProtectedPortal />,
@@ -47,6 +50,7 @@ const router = createBrowserRouter([
       { path: "calendar", element: <StoreRoleOnly><Calendar /></StoreRoleOnly> },
       { path: "problem-log", element: <StoreRoleOnly><ProblemLog /></StoreRoleOnly> },
       { path: "inventory", element: <StoreRoleOnly><Inventory /></StoreRoleOnly> },
+      { path: "return-receipts", element: <StoreRoleOnly><ReturnReceipts /></StoreRoleOnly> },
       { path: "print-jobs", element: <StoreRoleOnly><PrintJobs /></StoreRoleOnly> },
       { path: "requests-off", element: <StoreRoleOnly><RequestsOff /></StoreRoleOnly> },
       {

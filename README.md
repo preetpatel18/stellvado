@@ -207,3 +207,14 @@ Demo logins are only created when `SEED_DEMO_DATA=true` is set:
 - Users and permissions: Owner manages Admins/Managers; Admins manage their store users
 - Audit logs and notifications
 - Store operations remain available to non-Owner store roles where enabled
+
+
+## Return receipt photos
+
+Store staff can use Return Receipts to capture or choose a photo, save it, view recent photos, and confirm a box color. Photos are stored in the database with the store and user IDs; reads and updates are scoped to the signed-in store. The browser converts and downsizes images before upload, and the API accepts JPEG or PNG data up to 3 MB. Camera capture requires a supported browser and a secure context (HTTPS or localhost).
+
+Text reading uses the `tesseract` executable on the API server's PATH with its language data. If it is unavailable, busy, or times out, the photo is still saved and the color remains unknown. The suggestion only looks for a single literal red, green, or blue word in recognized text; it is not a verified routing rule and cannot infer a color from an RMA barcode. Staff must check the receipt and store procedure before choosing a color.
+
+## Public homepage contact
+
+The homepage uses the supplied public contact address by default. Set `VITE_CONTACT_EMAIL` at frontend build time to override it. The address is public in the built site. The existing portal remains available at `/auth`.

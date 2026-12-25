@@ -6,7 +6,7 @@ import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { AppShell } from "../src/components/AppShell.js";
 import { Settings } from "../src/pages/Settings.js";
 
-const staffPages = ["/", "/calendar", "/inventory", "/print-jobs", "/problem-log", "/requests-off", "/settings", "/timesheets"];
+const staffPages = ["/", "/calendar", "/inventory", "/print-jobs", "/problem-log", "/requests-off", "/return-receipts", "/settings", "/timesheets"];
 const navigation = {
   Employee: staffPages,
   Manager: [...staffPages, "/management"],

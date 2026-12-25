@@ -12,6 +12,7 @@ import { Store } from "../server/models/Store.js";
 import { Timesheet } from "../server/models/Timesheet.js";
 import { User, type UserRole } from "../server/models/User.js";
 import { UserSession } from "../server/models/UserSession.js";
+import { ReturnReceipt } from "../server/models/ReturnReceipt.js";
 
 let server: Server;
 let apiUrl: string;
@@ -156,4 +157,35 @@ test("the notification feed opens earlier correction requests in timesheets and 
   assert.deepEqual(filter.recipient, user._id);
   assert.deepEqual(filter.type, { $ne: "Message" });
   assert.deepEqual(filter.category, { $ne: "messages" });
+});
+
+test("return receipt photos reject malformed images and scope reads to the signed-in store", async (t) => {
+  const { user, headers } = signedIn(t, "Employee");
+  const bad = await fetch(`${apiUrl}/return-receipts`, { method: "POST", headers, body: JSON.stringify({ image: "data:image/jpeg;base64,YWJj" }) });
+  assert.equal(bad.status, 400);
+  let observedStore: unknown;
+  t.mock.method(ReturnReceipt.collection, "findOne", async (filter: { store?: unknown }) => { observedStore = filter.store; return null; });
+  const missing = await fetch(`${apiUrl}/return-receipts/${new Types.ObjectId()}`, { headers });
+  assert.equal(missing.status, 404);
+  assert.equal(String(observedStore), String(user.store));
+});
+
+test("return receipt photos are saved and can be viewed by the same store", async (t) => {
+  const { user, headers } = signedIn(t, "Employee");
+  let saved: Record<string, unknown> = {};
+  t.mock.method(ReturnReceipt.collection, "insertOne", async (doc: Record<string, unknown>) => {
+    saved = doc;
+    return { acknowledged: true, insertedId: doc._id };
+  });
+  const image = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=";
+  const response = await fetch(`${apiUrl}/return-receipts`, { method: "POST", headers, body: JSON.stringify({ image }) });
+  assert.equal(response.status, 201);
+  const created = await response.json() as { _id: string; color: string; image?: string };
+  assert.equal(created.color, "Unknown");
+  assert.equal(created.image, undefined);
+  assert.equal(String(saved.store), String(user.store));
+  t.mock.method(ReturnReceipt.collection, "findOne", async () => saved);
+  const detail = await fetch(`${apiUrl}/return-receipts/${created._id}`, { headers });
+  assert.equal(detail.status, 200);
+  assert.equal((await detail.json()).image, image);
 });

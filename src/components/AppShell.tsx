@@ -28,6 +28,7 @@ const navItems = [
   { to: "/print-jobs", label: "Print Jobs", icon: PackageCheck, minRole: "Employee" as Role },
   { to: "/requests-off", label: "Requests Off", icon: FileText, minRole: "Employee" as Role },
   { to: "/inventory", label: "Inventory", icon: Boxes, minRole: "Employee" as Role },
+  { to: "/return-receipts", label: "Return Receipts", icon: Boxes, minRole: "Employee" as Role },
   { to: "/management", label: "Management", icon: BarChart3, minRole: "Manager" as Role },
   { to: "/settings", label: "Settings", icon: Settings, minRole: "Employee" as Role }
 ];

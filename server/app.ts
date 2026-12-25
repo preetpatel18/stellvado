@@ -15,6 +15,7 @@ import auditLogRoutes from "./routes/auditLogs.js";
 import notificationRoutes from "./routes/notifications.js";
 import searchRoutes from "./routes/search.js";
 import storeRoutes from "./routes/stores.js";
+import returnReceiptRoutes from "./routes/returnReceipts.js";
 import { requireAuth, type AuthRequest } from "./middleware/auth.js";
 
 const defaultClientOrigins = ["http://localhost:5173", "https://ups-store.vercel.app"];
@@ -68,6 +69,7 @@ app.use("/api/users", requireDatabase, userRoutes);
 app.use("/api/timesheets", requireDatabase, requireAuth, blockOwnerStoreOperations, timesheetRoutes);
 app.use("/api/time-off-requests", requireDatabase, requireAuth, blockOwnerStoreOperations, timeOffRequestRoutes);
 app.use("/api/inventory", requireDatabase, requireAuth, blockOwnerStoreOperations, inventoryRoutes);
+app.use("/api/return-receipts", requireDatabase, requireAuth, blockOwnerStoreOperations, returnReceiptRoutes);
 app.use("/api/problem-logs", requireDatabase, requireAuth, blockOwnerStoreOperations, problemLogRoutes);
 app.use("/api/print-jobs", requireDatabase, requireAuth, blockOwnerStoreOperations, printJobRoutes);
 app.use("/api/calendar-events", requireDatabase, requireAuth, blockOwnerStoreOperations, calendarEventRoutes);
