@@ -7,7 +7,7 @@ export function Welcome() {
   return (
     <div className="min-h-screen bg-[#f4f4f5] text-[#18181b]">
       <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-6">
-        <a href="#top" className="text-lg font-black tracking-tight">Independent<span className="text-zinc-700"> / </span>Development</a>
+        <a href="#top" className="text-lg font-black tracking-tight">Stellvado</a>
         <nav className="flex items-center gap-5 text-sm font-medium">
           <a href="#work" className="hidden sm:inline">Work</a>
           <a href="#contact" className="hidden sm:inline">Contact</a>
@@ -62,7 +62,7 @@ export function Welcome() {
           </div>
         </section>
       </main>
-      <footer className="mx-auto flex max-w-6xl flex-wrap justify-between gap-4 border-t border-[#d4d4d8] px-6 py-8 text-sm text-[#52525b]"><span>Independent / Development</span><Link to="/auth">Portal sign in</Link></footer>
+      <footer className="mx-auto flex max-w-6xl flex-wrap justify-between gap-4 border-t border-[#d4d4d8] px-6 py-8 text-sm text-[#52525b]"><span>Stellvado</span><Link to="/auth">Portal sign in</Link></footer>
     </div>
   );
 }
