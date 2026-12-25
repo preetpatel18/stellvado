@@ -205,7 +205,7 @@ export function Auth() {
       <nav className="fixed inset-x-0 top-0 z-40 flex h-[62px] items-center justify-between border-b border-white/10 bg-[#080808]/95 px-4 backdrop-blur-xl sm:px-8 lg:px-[6%]">
         <a className="flex items-center gap-3 shadow-none" href="#top" aria-label="Stellvado home">
           <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white text-[10px] font-bold tracking-tight text-black">S</span>
-          <span className="font-semibold tracking-tight">Stellvado <span className="font-normal text-zinc-500">/ Internal</span></span>
+          <span className="font-semibold tracking-tight">Stellvado </span>
           <span className="hidden bg-white/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-zinc-500 sm:inline-flex">v2.0</span>
         </a>
         <div className="hidden items-center gap-7 text-sm text-zinc-500 md:flex">
@@ -396,7 +396,7 @@ export function Auth() {
           <div>
             <div className="flex items-center gap-3">
               <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white text-[10px] font-bold text-black">S</span>
-              <span className="font-semibold tracking-tight">Stellvado <span className="font-normal text-zinc-600">/ Internal</span></span>
+              <span className="font-semibold tracking-tight">Stellvado </span>
             </div>
             <p className="mt-4 max-w-xs text-xs leading-6 text-zinc-600">
               Internal operations platform for store administrators, managers, and employees.
